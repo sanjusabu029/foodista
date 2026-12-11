@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: foodista
+  labels:
+    app: foodista
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: foodista
+
+  template:
+    metadata:
+      labels:
+        app: foodista
+
+    spec:
+      containers:
+        - name: foodista
+          image: sanjusabu29/foodista:latest
+          ports:
+            - containerPort: 80
